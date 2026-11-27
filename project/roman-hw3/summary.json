@@ -1,0 +1,239 @@
+{
+  "protocol": {
+    "teaching_defaults_not_official_grading_protocol": true,
+    "cutoff": "2021-06-01",
+    "end_exclusive": "2021-07-01",
+    "cohort_selection": "warm",
+    "exclude_seen": false,
+    "candidate_count": 50,
+    "k": 10,
+    "empty_truth_policy": "zero in primary mean; nonempty mean also reported",
+    "initial_positions": "excluded",
+    "duplicate_policy": "exact full rows only",
+    "profile_use": "display only in classical baselines",
+    "asset_feature_fields": [
+      "assetCategory",
+      "assetSubCategory",
+      "sector",
+      "industry",
+      "marketID"
+    ],
+    "source_sha256": {
+      "transactions.csv": "358871fa1311a802799df86e56c3d633513566965b01412d058e0f8fbe6cd54b",
+      "asset_information.csv": "33f9897b14087068fba53a0bc9e24a0031b096bd3ad3e977e534153f29b7a590",
+      "customer_information.csv": "c4ad52ebca90e32bf3df5eb64f362b7a3437b77d978b22627cc46927fe7064af",
+      "close_prices.csv": "6ba1fe8390b31dfb3ab4e3e824910f9e8da4684cb6074cdb82eb6422a323656d"
+    },
+    "protocol_hash": "50efd4aeb415ba6f0c66dd0793a7c2033cdc32a42b86b58eebbca3e81eaf3417"
+  },
+  "classical": {
+    "cbf": {
+      "users": 100,
+      "nonempty_truth_users": 11,
+      "empty_truth_users": 89,
+      "ndcg_at_10": 0.020100011736078574,
+      "ndcg_at_10_nonempty": 0.18272737941889614
+    },
+    "latest_buy": {
+      "users": 100,
+      "nonempty_truth_users": 11,
+      "empty_truth_users": 89,
+      "ndcg_at_10": 0.027722649787649066,
+      "ndcg_at_10_nonempty": 0.2520240889786279
+    },
+    "latest_buy_or_sell": {
+      "users": 100,
+      "nonempty_truth_users": 11,
+      "empty_truth_users": 89,
+      "ndcg_at_10": 0.027107048693904026,
+      "ndcg_at_10_nonempty": 0.2464277153991275
+    },
+    "popularity": {
+      "users": 100,
+      "nonempty_truth_users": 11,
+      "empty_truth_users": 89,
+      "ndcg_at_10": 0.028590012799467643,
+      "ndcg_at_10_nonempty": 0.25990920726788763
+    }
+  },
+  "run": {
+    "model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+    "revision": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+    "hardware": "Apple M4",
+    "device": "Device(gpu, 0)",
+    "os": "macOS-15.5-arm64-arm-64bit",
+    "python": "3.12.14",
+    "packages": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "transformers": "5.23.0"
+    },
+    "decoding": "Greedy constrained single next-token choice over A/B/C/D; no sampling or retries.",
+    "protocol_hash": "50efd4aeb415ba6f0c66dd0793a7c2033cdc32a42b86b58eebbca3e81eaf3417",
+    "users": 100,
+    "eligible": 767,
+    "validation_scores": {
+      "7": 0.06270364085011786,
+      "30": 0.06604126010361383,
+      "90": 0.05822851281324807,
+      "365": 0.05817248874898746
+    },
+    "selected_half_life": 30,
+    "validation_seconds": 14.892733499989845,
+    "history_seconds": 1.1602010420756415,
+    "model_load_seconds": 0.4475388750433922,
+    "runs": {
+      "baseline": {
+        "scoring_seconds": 2.6377138750394806
+      },
+      "fixed_validation": {
+        "metrics": {
+          "users": 100,
+          "nonempty_truth_users": 11,
+          "empty_truth_users": 89,
+          "ndcg_at_10": 0.013451680918965328,
+          "ndcg_at_10_nonempty": 0.12228800835423025
+        },
+        "scoring_seconds": 2.752574082929641,
+        "fallback_users": 0
+      },
+      "fixed_7": {
+        "metrics": {
+          "users": 100,
+          "nonempty_truth_users": 11,
+          "empty_truth_users": 89,
+          "ndcg_at_10": 0.00894772165425236,
+          "ndcg_at_10_nonempty": 0.0813429241295669
+        },
+        "scoring_seconds": 2.7510355840204284,
+        "fallback_users": 0
+      },
+      "llm_full": {
+        "metrics": {
+          "users": 100,
+          "nonempty_truth_users": 11,
+          "empty_truth_users": 89,
+          "ndcg_at_10": 0.008653158706811362,
+          "ndcg_at_10_nonempty": 0.07866507915283057
+        },
+        "scoring_seconds": 3.01054620789364,
+        "fallback_users": 0,
+        "choices": {
+          "7": 90,
+          "90": 10
+        },
+        "inference_seconds": 15.52345958398655
+      },
+      "llm_masked": {
+        "metrics": {
+          "users": 100,
+          "nonempty_truth_users": 11,
+          "empty_truth_users": 89,
+          "ndcg_at_10": 0.00894772165425236,
+          "ndcg_at_10_nonempty": 0.0813429241295669
+        },
+        "scoring_seconds": 2.9141853329492733,
+        "fallback_users": 0,
+        "choices": {
+          "7": 87,
+          "90": 13
+        },
+        "inference_seconds": 14.50828300009016
+      }
+    }
+  },
+  "verification": {
+    "verified_rows": 2400,
+    "nonempty": 11,
+    "paired": {
+      "fixed_validation": {
+        "scores": {
+          "same": 98,
+          "worse": 2
+        },
+        "scores_on_active": {
+          "same": 9,
+          "worse": 2
+        },
+        "ranks_changed": 29
+      },
+      "fixed_7": {
+        "scores": {
+          "same": 99,
+          "worse": 1
+        },
+        "scores_on_active": {
+          "same": 10,
+          "worse": 1
+        },
+        "ranks_changed": 8
+      },
+      "llm_masked": {
+        "scores": {
+          "same": 99,
+          "worse": 1
+        },
+        "scores_on_active": {
+          "same": 10,
+          "worse": 1
+        },
+        "ranks_changed": 10
+      }
+    },
+    "choices_changed": 11,
+    "coverage": {
+      "popularity": {
+        "truth_hits": 7,
+        "truth_total": 18,
+        "users_with_hits": 6
+      },
+      "cbf": {
+        "truth_hits": 5,
+        "truth_total": 18,
+        "users_with_hits": 5
+      },
+      "latest_buy": {
+        "truth_hits": 9,
+        "truth_total": 18,
+        "users_with_hits": 6
+      },
+      "latest_buy_or_sell": {
+        "truth_hits": 9,
+        "truth_total": 18,
+        "users_with_hits": 6
+      },
+      "fixed_validation": {
+        "truth_hits": 5,
+        "truth_total": 18,
+        "users_with_hits": 3
+      },
+      "fixed_7": {
+        "truth_hits": 3,
+        "truth_total": 18,
+        "users_with_hits": 2
+      },
+      "llm_full": {
+        "truth_hits": 3,
+        "truth_total": 18,
+        "users_with_hits": 2
+      },
+      "llm_masked": {
+        "truth_hits": 3,
+        "truth_total": 18,
+        "users_with_hits": 2
+      }
+    }
+  },
+  "provided_course_reference": {
+    "source": "https://raw.githubusercontent.com/dryjins/RecSys-LLMs/main/project/far-trans-llm/HW2_RESULTS.md",
+    "origin": "Published values; nominal teaching protocol. Not reproduced or hash-matched.",
+    "original_text_cbf": {
+      "ndcg_at_10": 0.0235,
+      "ndcg_at_10_nonempty": 0.214
+    },
+    "llmrec_encoder": {
+      "ndcg_at_10": 0.0254,
+      "ndcg_at_10_nonempty": 0.2306
+    }
+  }
+}
